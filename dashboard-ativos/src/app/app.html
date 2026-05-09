@@ -1,0 +1,117 @@
+<div class="main-container">
+  
+  <header class="main-header">
+    <h1>Painel de Controle de Ativos</h1>
+    
+    <div class="header-actions">
+      @if (mostrarNotificacao()) {
+        <div class="toast-notification">
+          <div class="toast-content">
+            <span class="icon">⚠️</span>
+            <span class="message">
+              <strong>Atenção:</strong> {{ ativosCriticos().length }} crítico(s)!
+            </span>
+            <button class="btn-close" (click)="fecharNotificacao()">×</button>
+          </div>
+        </div>
+      }
+
+      <button class="btn-add" (click)="iniciarNovoAtivo()">
+        ➕ Adicionar Servidor
+      </button>
+
+      <button class="btn-refresh" (click)="carregarDados()">
+        🔄 Sincronizar Agora
+      </button>
+    </div>
+  </header>
+
+  <hr class="separator">
+
+  <section class="chart-section">
+    <div class="chart-container">
+      <canvas #cpuChart></canvas>
+    </div>
+  </section>
+
+  <div class="grid-cards">
+    @for (ativo of listaAtivos(); track ativo.id) {
+      <div class="card-ativo">
+        
+        <div class="card-header">
+          <h2>{{ ativo.nome_ativo }}</h2>
+          <div class="header-right">
+            <span class="status-badge" 
+                  [ngClass]="{
+                    'status-online': ativo.status === 'Online', 
+                    'status-alerta': ativo.status === 'Alerta',
+                    'status-offline': ativo.status === 'Offline'
+                  }">
+              {{ ativo.status }}
+            </span>
+            <div class="button-group">
+              <button class="btn-update" (click)="iniciarEdicao(ativo)">✏️</button>
+              <button class="btn-delete" (click)="deletarAtivo(ativo.id)" title="Excluir">🗑️</button>
+            </div>    
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="cpu-info">
+            <span>Carga da CPU</span>
+            <strong>{{ ativo.carga_cpu }}%</strong>
+          </div>
+          
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill"
+                 [style.width.%]="ativo.carga_cpu"
+                 [style.background]="ativo.carga_cpu > 80 ? '#e74c3c' : '#2ecc71'">
+            </div>
+          </div>
+        </div>
+
+        <footer class="card-footer">
+          Última atualização: {{ ativo.ultima_atualizacao | date:'dd/MM/yyyy HH:mm:ss' }}
+        </footer>
+
+      </div>
+    } @empty {
+      <p class="empty-message">Nenhum dado recebido do Python ainda...</p>
+    } 
+  </div>
+
+  @if (idEmEdicao() !== null) {
+    <div class="modal-overlay" (click)="cancelarEdicao()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>{{ ativoSelecionado.id ? 'Editar Ativo' : 'Novo Servidor' }}</h2>
+          <button class="btn-close-modal" (click)="cancelarEdicao()">×</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="edit-group">
+            <input [(ngModel)]="ativoSelecionado.nome_ativo" type="text" class="input-modal">
+          </div>
+
+          <div class="edit-group">
+            <label>Status Operacional</label>
+            <select [(ngModel)]="ativoSelecionado.status" class="input-modal">
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
+          
+          <div class="edit-group">
+            <label>Carga da CPU (%)</label>
+            <input [(ngModel)]="ativoSelecionado.carga_cpu" type="number" min="0" max="100" class="input-modal">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-cancel" (click)="cancelarEdicao()">Cancelar</button>
+          <button class="btn-save-modal" (click)="salvarEdicao(ativoSelecionado)">💾 Salvar</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

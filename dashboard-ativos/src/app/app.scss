@@ -1,0 +1,339 @@
+:host {
+  display: block;
+  background-color: #f4f7f6;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+// 1. CONTAINER PRINCIPAL
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+// 2. CABEÇALHO
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  h1 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin: 0;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+}
+
+.btn-add {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+
+  &:hover {
+    background: #2980b9;
+  }
+}
+
+.btn-refresh {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+
+  &:hover {
+    background: #45a049;
+  }
+}
+
+.separator {
+  margin: 20px 0 30px;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+// 3. SEÇÃO DO GRÁFICO
+.chart-section {
+  margin-bottom: 40px;
+
+  .chart-container {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    height: 350px; 
+    width: 96%;
+  }
+}
+
+// 4. GRID DE CARDS
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.card-ativo {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid rgba(0,0,0,0.05);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #34495e;
+      font-weight: 600;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+  }
+}
+
+// 5. CORPO DO CARD (BARRA DE PROGRESSO)
+.card-body {
+  margin-bottom: 20px;
+
+  .cpu-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: #7f8c8d;
+  }
+
+  .progress-bar-bg {
+    background: #f0f0f0;
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+.card-footer {
+  color: #95a5a6;
+  font-size: 0.75rem;
+  border-top: 1px solid #f9f9f9;
+  padding-top: 12px;
+}
+
+// 6. COMPONENTES (BADGES, TOASTS, BOTÕES)
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+}
+
+.button-group {
+  display: flex;
+  flex-direction: row; 
+  gap: 4px;           
+  margin-top: 5px;     
+}
+
+.btn-update {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  opacity: 0.4;
+  transition: 0.2s;
+
+  &:hover {
+    opacity: 1;
+    color: #3498db;
+    transform: scale(1.1);
+  }
+}
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  opacity: 0.4;
+  transition: 0.2s;
+
+  &:hover {
+    opacity: 1;
+    color: #e74c3c;
+    transform: scale(1.1);
+  }
+}
+
+// 7. STATUS E ANIMAÇÕES
+.status-online {
+  background-color: #e8f5e9; color: #2e7d32;
+  &::before { background-color: #4caf50; animation: pulse 2s infinite; }
+}
+.status-alerta {
+  background-color: #fff3e0; color: #ef6c00;
+  &::before { background-color: #ff9800; }
+}
+.status-offline {
+  background-color: #ffeeed; color: #c62828;
+  &::before { background-color: #e53935; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(76, 175, 80, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+// 8. NOTIFICAÇÕES (TOAST)
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  animation: slideIn 0.5s ease-out;
+
+  .toast-content {
+    background: #34495e;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+    .btn-close {
+      background: none; border: none; color: white;
+      cursor: pointer; font-size: 1.2rem; margin-left: 5px;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from { top: -60px; opacity: 0; }
+  to { top: 20px; opacity: 1; }
+}
+
+// 9. ESTILOS DO MODAL DE EDIÇÃO
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6); // Escurece o fundo
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000; // Garante que fique sobre o gráfico e os cards
+  backdrop-filter: blur(4px); // Efeito de desfoque no fundo
+  animation: fadeIn 0.3s;
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: modalSpawn 0.3s ease-out;
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    h2 { margin: 0; color: #2c3e50; font-size: 1.3rem; }
+    .btn-close-modal { background: none; border: none; font-size: 2rem; cursor: pointer; color: #bdc3c7; }
+  }
+}
+
+
+.modal-body {
+  .edit-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    label { font-weight: bold; color: #34495e; font-size: 0.9rem; }
+    .input-modal {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      &:focus { border-color: #3498db; outline: none; }
+    }
+  }
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-cancel { background: #f1f2f6; color: #57606f; }
+  .btn-save-modal { background: #3498db; color: white; }
+  button:hover { filter: brightness(0.9); }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalSpawn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
